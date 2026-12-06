@@ -1,0 +1,284 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1d1f24;
+  --muted: #5d6470;
+  --border: #d9dce1;
+  --accent: #3a63d8;
+  --accent-text: #ffffff;
+  --ok: #1f8a4c;
+  --warn: #b26a00;
+  --bad: #c0392b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171b;
+    --card: #1e2127;
+    --text: #e6e8ec;
+    --muted: #9aa1ad;
+    --border: #343843;
+    --accent: #6f8ff0;
+    --accent-text: #0d1020;
+    --ok: #4cc27f;
+    --warn: #e5a443;
+    --bad: #ef6b5b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0 auto 0 0;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+  display: inline;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 16px auto;
+  padding: 0 16px 40px;
+}
+
+.card {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.card > h2 {
+  display: block;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+}
+
+.chip.ok {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+.chip.warn {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+.chip.bad {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.chip.speaking::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+button {
+  font: inherit;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.secondary,
+button.small {
+  background: transparent;
+  color: var(--accent);
+}
+
+button.small {
+  padding: 1px 8px;
+  font-size: 13px;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+input[type="color"] {
+  padding: 0;
+  width: 44px;
+  height: 30px;
+}
+
+input[type="range"] {
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.row input[type="text"] {
+  flex: 1;
+}
+
+.preview {
+  height: 190px;
+  border-radius: 8px;
+  overflow: hidden;
+  /* A checkerboard, like OBS shows transparency. */
+  background: repeating-conic-gradient(#3a3d44 0 25%, #2c2f35 0 50%) 0 0 / 24px 24px;
+}
+
+.preview iframe {
+  /* Same colour scheme as the overlay page, or Chrome paints the frame opaque. */
+  color-scheme: normal;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 10em) minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.fields label {
+  color: var(--muted);
+}
+
+.fields .control {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fields select {
+  max-width: 100%;
+}
+
+.fields .control select,
+.fields .control input[type="text"],
+.fields .control input[type="password"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.fields .control input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+}
+
+.fields .value {
+  min-width: 64px;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fields .hint {
+  grid-column: 2;
+  margin-top: -4px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.steps li {
+  margin: 4px 0;
+}
+
+code {
+  font-size: 13px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+details summary {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+#toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.card > p.muted + .fields {
+  margin-top: 12px;
+}

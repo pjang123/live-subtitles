@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Subtitles</title>
+    <link rel="stylesheet" href="/static/setup/setup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Live Subtitles</h1>
+      <span id="status-chip" class="chip">Starting...</span>
+      <button id="listen-toggle" type="button">Stop listening</button>
+    </header>
+
+    <main>
+      <section class="card wide">
+        <h2>Preview</h2>
+        <div class="preview">
+          <iframe id="preview" src="/overlay?preview=1" title="Overlay preview"></iframe>
+        </div>
+        <div class="row">
+          <input id="test-text" type="text" maxlength="300" value="Testing, one two three." aria-label="Test caption" />
+          <button id="test-send" type="button">Show test caption</button>
+          <button id="clear" type="button" class="secondary">Clear</button>
+        </div>
+        <p id="model-line" class="muted"></p>
+      </section>
+
+      <section class="card">
+        <h2>Add it to OBS</h2>
+        <ol class="steps">
+          <li>In OBS, add a source: <b>+</b> &gt; <b>Browser</b>.</li>
+          <li>
+            URL:
+            <code id="overlay-url"></code>
+            <button id="copy-url" type="button" class="small">Copy</button>
+          </li>
+          <li>Width <b>1600</b>, height <b>300</b> (or the size you like), then drag it where the subtitles should go.</li>
+        </ol>
+        <p class="muted">Captions sit at the bottom of the source, newest line last. The background stays transparent unless you turn it on below.</p>
+      </section>
+
+      <section class="card">
+        <h2>Microphone</h2>
+        <div id="mic-fields" class="fields"></div>
+        <p id="mic-line" class="muted"></p>
+      </section>
+
+      <section class="card">
+        <h2>Speech to text</h2>
+        <div id="asr-fields" class="fields"></div>
+      </section>
+
+      <section class="card">
+        <h2>Look</h2>
+        <div id="style-fields" class="fields"></div>
+      </section>
+
+      <section class="card">
+        <h2>Timing</h2>
+        <div id="captions-fields" class="fields"></div>
+      </section>
+
+      <section class="card">
+        <h2>Stream captions (CC)</h2>
+        <p class="muted">
+          Also send the subtitles to your stream's closed-caption track, which viewers can turn on and off on Twitch and YouTube. Uses OBS's WebSocket server: in OBS, <b>Tools &gt; WebSocket Server Settings</b>, tick <b>Enable WebSocket server</b>, and copy the port and password here. Captions only go out while OBS is streaming.
+        </p>
+        <div id="obs-fields" class="fields"></div>
+        <p id="obs-line" class="muted"></p>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary><h2>Speech detection (advanced)</h2></summary>
+          <div id="speech-fields" class="fields"></div>
+        </details>
+      </section>
+    </main>
+    <p id="toast" role="status" hidden></p>
+    <script type="module" src="/static/setup/setup.js"></script>
+  </body>
+</html>

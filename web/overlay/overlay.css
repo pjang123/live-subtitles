@@ -1,0 +1,88 @@
+/* Captions at the bottom of the browser source, newest lines visible.
+   Style values come from the setup page as custom properties on :root. */
+:root {
+  --font: "Segoe UI";
+  --size: 44px;
+  --weight: 700;
+  --color: #ffffff;
+  --outline-color: #000000;
+  --outline: 3px;
+  --shadow: 0 2px 6px rgb(0 0 0 / 0.6);
+  --background: rgb(0 0 0 / 0);
+  --lines: 2;
+  --align: center;
+  --transform: none;
+  --live-opacity: 0.85;
+  --line-height: 1.25;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.25em 0.5em;
+  box-sizing: border-box;
+  font-size: var(--size);
+}
+
+#box {
+  max-width: 100%;
+  padding: 0.15em 0.45em;
+  border-radius: 0.2em;
+  background: var(--background);
+  transition: opacity 0.35s ease;
+}
+
+#box[hidden] {
+  display: block;
+  opacity: 0;
+}
+
+#box.full {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Only the newest --lines lines fit; older text scrolls out at the top. */
+#text {
+  max-height: calc(var(--lines) * var(--line-height) * 1em);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-family: var(--font), "Segoe UI", Arial, sans-serif;
+  font-weight: var(--weight);
+  line-height: var(--line-height);
+  color: var(--color);
+  text-align: var(--align);
+  text-transform: var(--transform);
+  -webkit-text-stroke: var(--outline) var(--outline-color);
+  paint-order: stroke fill;
+  text-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+/* When older text is scrolled out, the tails of its letters (g, y) and its outline
+   reach into the top of the first visible line: fade that strip out. */
+#text.clipped {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0.2em, #000 0.34em);
+  mask-image: linear-gradient(to bottom, transparent 0.2em, #000 0.34em);
+}
+
+#text .flow {
+  display: block;
+}
+
+#text .live {
+  opacity: var(--live-opacity);
+}
