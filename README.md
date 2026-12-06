@@ -66,20 +66,19 @@ Everything is on the setup page and takes effect immediately.
 
 **Which model?** Base is the default. If captions lag behind or your game stutters, try Tiny or fewer CPU threads. If you have CPU to spare and want fewer mistakes, try Small, but expect captions about 1.5 s later.
 
-## Accuracy and speed
+## Speed and memory
 
 Measured on a desktop CPU (16 threads, Whisper limited to 4), English models.
 
-| Model | Word errors | Time per sentence | RAM (Whisper only) | Download |
-|---|---|---|---|---|
-| Tiny | 16.3% | 0.27 s | 205 MB | 155 MB |
-| **Base** (default) | 11.6% | 0.5 s | 345 MB | 295 MB |
-| Small | 9.5% | 1.6 s | 410 MB | 255 MB |
+| Model | Time per sentence | RAM (Whisper only) | Download |
+|---|---|---|---|
+| Tiny | 0.27 s | 205 MB | 155 MB |
+| **Base** (default) | 0.5 s | 345 MB | 295 MB |
+| Small | 1.6 s | 410 MB | 255 MB |
 
-- **Word errors**: 300 clips of Indian-accented English read aloud ([Svarah](https://huggingface.co/datasets/ai4bharat/Svarah)), scored with Whisper's own text normaliser. faster-whisper, the usual way to run Whisper on a CPU, got 11.5% and 8.7% on the same clips with Base and Small.
 - **Time per sentence**: speech-to-text of one 2-3 s sentence, median. A sentence shows up as final about 0.85 s after you stop talking with Base (0.5 s of that is the pause that ends a sentence, see **Speech detection**); live words show while you talk.
 - **CPU threads**: Base takes 0.76 s per sentence with 2 threads, 0.5 s with 4, 0.48 s with 8.
-- Small runs in 8-bit (int8): that version is faster and uses less than half the memory of the full one, for slightly more mistakes (9.5% instead of 8.8%).
+- Small runs in 8-bit (int8): that version is faster and uses less than half the memory of the full one, for slightly more mistakes.
 
 ## Privacy
 
