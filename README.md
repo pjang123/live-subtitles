@@ -9,28 +9,60 @@ Live subtitles for streamers that run on your own PC. Talk, and your words show 
 - **Light**: no PyTorch and no GPU needed. About 140 MB of Python packages plus a 155-295 MB model; the whole app uses about 430 MB of RAM with the default model and about 2% of one CPU core while you're quiet.
 
 > [!NOTE]
-> Tested on Windows 11. It should also work on macOS and Linux (everything it uses is cross-platform), but that hasn't been tried yet.
+> Tested on Windows 11. On macOS and Linux, installing and the self-test (which runs the speech model without a microphone) are tested on GitHub's machines, but live use with a microphone hasn't been tried yet.
 
-## Getting started (Windows)
+## Getting started
 
-1. Download this folder and double-click **`run.bat`**.
-   The first start installs [uv](https://docs.astral.sh/uv/) (a Python package manager) if needed, then the app's packages, then downloads the speech model (about 295 MB, once). Later starts take a few seconds.
-2. The setup page opens in your browser (http://127.0.0.1:8766/setup). Pick your microphone.
-3. In OBS: **Sources > + > Browser**, URL `http://127.0.0.1:8766/overlay`, width 1600, height 300. Drag it where the subtitles should go.
-4. Talk. The preview on the setup page shows what OBS shows.
+### 1. Install it
 
-Close the black window to quit. Your settings are saved in `config.yaml` next to `run.bat`. The app's packages are installed in `%LOCALAPPDATA%\live-subtitles\venv` (outside this folder, so OneDrive doesn't sync them); delete that folder to uninstall them.
+Paste one line; it downloads the app, adds a shortcut and starts it.
 
-<details>
-<summary>macOS / Linux</summary>
+**Windows:** click **Start**, type **PowerShell**, press **Enter**, then paste this line (right-click pastes) and press **Enter**:
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then in this folder:
-
-```sh
-uv run python -m live_subtitles
+```powershell
+irm https://raw.githubusercontent.com/pjang123/live-subtitles/main/install.ps1 | iex
 ```
 
-On Linux the microphone needs PortAudio (`sudo apt install libportaudio2` on Debian/Ubuntu).
+**Mac or Linux:** open **Terminal**, paste this line and press Return:
+
+```sh
+curl -LsSf https://raw.githubusercontent.com/pjang123/live-subtitles/main/install.sh | sh
+```
+
+On Linux, if it says PortAudio is missing, run the `sudo` line it shows, then the line above again.
+
+The first start installs [uv](https://docs.astral.sh/uv/) (a Python package manager) if needed, then the app's packages, then downloads the speech model (about 295 MB, once). Later starts take a few seconds. **Next time**, start it with the **Live Subtitles** shortcut (Windows: desktop or Start menu; Linux: app menu; Mac: **Live Subtitles** in the Applications folder inside your home folder), or type `live-subtitles` in a terminal (Mac, Linux).
+
+### 2. Use it
+
+1. The setup page opens in your browser (http://127.0.0.1:8766/setup). Pick your microphone. (Mac: when macOS asks whether Terminal may use the microphone, click **Allow**.)
+2. In OBS: **Sources > + > Browser**, URL `http://127.0.0.1:8766/overlay`, width 1600, height 300. Drag it where the subtitles should go.
+3. Talk. The preview on the setup page shows what OBS shows.
+
+Close the app's window (or press Ctrl+C in it) to quit.
+
+### Updating and uninstalling
+
+Run the install line again to **update**; your settings are kept. To **uninstall**, paste into PowerShell (Windows):
+
+```powershell
+irm https://raw.githubusercontent.com/pjang123/live-subtitles/main/uninstall.ps1 | iex
+```
+
+or into Terminal (Mac, Linux):
+
+```sh
+curl -LsSf https://raw.githubusercontent.com/pjang123/live-subtitles/main/uninstall.sh | sh
+```
+
+It asks whether to keep your settings and whether to delete the downloaded speech models, and leaves uv installed.
+
+<details>
+<summary>Where things go, and installing without the installer</summary>
+
+- **App and settings** (`config.yaml`): `%LOCALAPPDATA%\Programs\Live Subtitles` on Windows, `~/.local/share/live-subtitles` on a Mac or Linux. The installer scripts are [`install.ps1`](install.ps1) and [`install.sh`](install.sh), if you want to read them first.
+- **Packages:** Windows `%LOCALAPPDATA%\live-subtitles\venv`; Mac and Linux `.venv` in the app folder. **Speech models:** the Hugging Face cache (`~/.cache/huggingface/hub`, on Windows in your user folder).
+- **Without the installer:** download this repository (**Code > Download ZIP**, then extract it). On Windows double-click **`run.bat`**. On a Mac or Linux install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run `uv run python -m live_subtitles` in the folder (on Linux, install PortAudio first: `sudo apt install libportaudio2` on Debian/Ubuntu). Settings are then saved in `config.yaml` in that folder.
 </details>
 
 ## Stream captions (CC) on Twitch and YouTube
