@@ -15,7 +15,7 @@ Live subtitles for streamers that run on your own PC. Talk, and your words show 
 
 ### 1. Install it
 
-Paste one line; it downloads the app, adds a shortcut and starts it.
+Paste one line and answer two questions; it downloads the app, adds shortcuts where you want them and starts it.
 
 **Windows:** click **Start**, type **PowerShell**, press **Enter**, then paste this line (right-click pastes) and press **Enter**:
 
@@ -29,9 +29,9 @@ irm https://raw.githubusercontent.com/pjang123/live-subtitles/main/install.ps1 |
 curl -LsSf https://raw.githubusercontent.com/pjang123/live-subtitles/main/install.sh | sh
 ```
 
-On Linux, if it says PortAudio is missing, run the `sudo` line it shows, then the line above again.
+It asks whether to add a shortcut to the desktop, and to the Start menu (Windows), Launchpad (Mac) or the app menu (Linux). Type **y** or **n** and press Enter, or just Enter for the suggested answer (the capital letter in `[Y/n]`). On a Mac, if macOS asks whether Terminal may access the Desktop folder, click **Allow** (that's for the desktop shortcut). On Linux, if it says PortAudio is missing, run the `sudo` line it shows, then the line above again.
 
-The first start installs [uv](https://docs.astral.sh/uv/) (a Python package manager) if needed, then the app's packages, then downloads the speech model (about 295 MB, once). Later starts take a few seconds. **Next time**, start it with the **Live Subtitles** shortcut (Windows: desktop or Start menu; Linux: app menu; Mac: **Live Subtitles** in the Applications folder inside your home folder), or type `live-subtitles` in a terminal (Mac, Linux).
+The first start installs [uv](https://docs.astral.sh/uv/) (a Python package manager) if needed, then the app's packages, then downloads the speech model (about 295 MB, once). Later starts take a few seconds. **Next time**, start it with the **Live Subtitles** shortcut you chose (desktop, Start menu, app menu or Launchpad). Without one: double-click `run.bat` in the app folder (Windows), or type `live-subtitles` in a terminal (Mac, Linux).
 
 ### 2. Use it
 
@@ -43,7 +43,7 @@ Close the app's window (or press Ctrl+C in it) to quit.
 
 ### Updating and uninstalling
 
-Run the install line again to **update**; your settings are kept. To **uninstall**, paste into PowerShell (Windows):
+Run the install line again to **update**; your answers and settings are kept. To change an answer, put it in front of the install line, e.g. Windows `$env:LIVE_SUBTITLES_DESKTOP="0"; irm … | iex`, Mac/Linux `curl … | LIVE_SUBTITLES_DESKTOP=0 sh` (`LIVE_SUBTITLES_DESKTOP` and `LIVE_SUBTITLES_MENU`: `1` yes, `0` no). To **uninstall**, paste into PowerShell (Windows):
 
 ```powershell
 irm https://raw.githubusercontent.com/pjang123/live-subtitles/main/uninstall.ps1 | iex
